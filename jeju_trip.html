@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>제주 1박2일 · 수국 여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+@font-face{font-family:'Cafe24Ssurround';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_seven@1.0/Cafe24Ssurround.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap}
+:root{
+  --bg:#FDF3FA; --surface:#FFFFFF; --surface-2:#FFF6FC;
+  --ink:#5E4B86; --ink-soft:#8B7FB0; --ink-faint:#BCB1D8;
+  --line:#F1E5F4;
+  --blue:#86B2F2; --violet:#B292E6; --pink:#FF9FCF; --gam:#FFC861; --leaf:#7FD9BD;
+  --shadow:0 12px 26px rgba(210,140,200,.20);
+  --shadow-sm:0 8px 18px rgba(210,140,200,.14);
+  --inset:inset 0 2px 0 rgba(255,255,255,.9);
+  --display:"Jua",sans-serif;
+  --body:"Jua","Pretendard","Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(circle at 10% 6%, rgba(255,159,207,.20), transparent 40%),
+    radial-gradient(circle at 92% 10%, rgba(134,178,242,.20), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(178,146,230,.16), transparent 50%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink); font-family:var(--body); font-weight:400;
+  line-height:1.55; letter-spacing:-.005em;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+.spark{position:fixed;pointer-events:none;z-index:0;font-size:14px;opacity:.5;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:.7;transform:scale(1.15)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:34px 0 22px;text-align:center;overflow:hidden}
+.bloom{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin-bottom:14px;height:64px}
+.bloom svg{filter:drop-shadow(0 5px 6px rgba(210,140,200,.28))}
+.bloom svg:nth-child(odd){animation:sway 4s ease-in-out infinite}
+.bloom svg:nth-child(even){animation:sway 4.6s ease-in-out infinite reverse}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.02em;color:var(--violet);font-weight:600;
+  background:#fff;padding:5px 14px;border-radius:20px;box-shadow:var(--shadow-sm);border:2px solid var(--line);margin-bottom:12px}
+.title{font-family:var(--display);font-weight:700;font-size:38px;line-height:1.12;margin:0;color:var(--ink);text-shadow:0 3px 0 rgba(255,159,207,.18)}
+.title .accent{color:var(--pink)}
+.subtitle{margin-top:11px;color:var(--ink-soft);font-size:14px}
+.subtitle b{color:var(--violet);font-weight:700;font-size:15px;font-family:var(--display)}
+
+/* ---------- flight ---------- */
+.flights{display:flex;gap:10px;margin:18px 0 6px}
+.flight{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:14px 13px;box-shadow:var(--shadow-sm),var(--inset);text-align:center}
+.flight .fl-label{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-bottom:6px}
+.flight .fl-route{display:flex;justify-content:center;align-items:center;gap:5px;font-family:var(--display);font-weight:700;font-size:18px;line-height:1;color:var(--ink);white-space:nowrap}
+.flight .fl-route .arrow{color:var(--pink)}
+.flight .fl-date{font-size:12px;color:var(--ink-soft);margin-top:5px}
+
+/* ---------- day tabs ---------- */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:9px;padding:14px 0 12px;
+  background:linear-gradient(var(--bg) 68%,rgba(253,243,250,0));margin-top:8px}
+.tab{flex:1;border:2px solid var(--line);background:var(--surface);color:var(--ink-soft);
+  border-radius:22px;padding:11px 8px;font-family:var(--body);font-size:13px;font-weight:600;
+  cursor:pointer;transition:.25s cubic-bezier(.34,1.56,.64,1);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab .t-day{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.1}
+.tab .t-sub{font-size:11px;color:var(--ink-faint)}
+.tab:active{transform:scale(.95)}
+.tab.on{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;border-color:#fff;
+  box-shadow:var(--shadow);transform:translateY(-2px)}
+.tab.on .t-sub{color:rgba(255,255,255,.92)}
+
+/* ---------- progress ---------- */
+.prog{display:flex;justify-content:center;margin:2px 0 14px}
+.prog span{background:#fff;border:2px solid var(--line);border-radius:20px;padding:7px 16px;
+  font-size:13px;color:var(--ink-soft);box-shadow:var(--shadow-sm)}
+.prog b{font-family:var(--display);font-weight:700;color:var(--pink);font-size:17px}
+
+/* ---------- timeline ---------- */
+.day{display:none;animation:fade .45s ease}
+.day.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.timeline{position:relative;padding:2px 0 30px}
+.stem{position:absolute;left:19px;top:16px;bottom:34px;width:4px;border-radius:4px;
+  background:linear-gradient(var(--blue),var(--violet),var(--pink));
+  -webkit-mask:repeating-linear-gradient(#000 0 7px,transparent 7px 14px);
+  mask:repeating-linear-gradient(#000 0 7px,transparent 7px 14px)}
+.stop{position:relative;padding:0 0 18px 54px}
+.node{position:absolute;left:1px;top:4px;width:38px;height:38px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;z-index:2}
+.node svg{width:38px;height:38px;transition:transform .35s cubic-bezier(.34,1.7,.5,1);
+  filter:drop-shadow(0 3px 4px rgba(210,140,200,.25))}
+.node .petal{transition:fill .3s,stroke .3s}
+.node .face{opacity:0;transition:opacity .3s}
+.stop:not(.done) .petal{fill:#fff;stroke:var(--c);stroke-width:1.8}
+.stop:not(.done) .core{fill:var(--c);opacity:.3}
+.stop.done .petal{fill:var(--c);stroke:var(--c)}
+.stop.done .core{fill:#fff;opacity:1}
+.stop.done .face{opacity:1}
+.stop.done .node svg{animation:pop .55s cubic-bezier(.34,1.8,.5,1);transform:scale(1.08)}
+@keyframes pop{0%{transform:scale(.7) rotate(-12deg)}55%{transform:scale(1.3) rotate(6deg)}100%{transform:scale(1.08) rotate(0)}}
+
+.card{background:var(--surface);border:2px solid var(--line);border-radius:26px;
+  padding:15px 17px;box-shadow:var(--shadow-sm),var(--inset);transition:.25s}
+.stop.done .card{opacity:.62}
+.card .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.time{font-family:var(--display);font-weight:700;font-size:20px;line-height:1;color:var(--ink)}
+.badge{font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;color:#fff;
+  box-shadow:0 3px 7px rgba(210,140,200,.25);border:2px solid rgba(255,255,255,.7);
+  display:inline-flex;align-items:center;gap:3px}
+.place{font-family:var(--display);font-weight:700;font-size:21px;margin:6px 0 0;line-height:1.25}
+.stop.done .place{text-decoration:line-through;text-decoration-color:var(--ink-faint)}
+.desc{font-size:14px;color:var(--ink-soft);margin:4px 0 0}
+.tip{display:flex;gap:7px;font-size:13px;color:var(--violet);background:linear-gradient(#FBEFFA,#F4ECFD);
+  border-radius:16px;padding:9px 12px;margin-top:10px;line-height:1.5;border:1.5px solid #F3E3F6}
+.tip .ti{flex-shrink:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;color:var(--ink-soft);background:var(--surface-2);border:1.5px solid var(--line);
+  border-radius:14px;padding:5px 11px;display:inline-flex;align-items:center;gap:4px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.btn{flex:1 1 auto;min-width:84px;border:2px solid var(--line);background:var(--surface-2);color:var(--ink);
+  border-radius:16px;padding:10px;font-family:var(--body);font-size:13.5px;font-weight:700;
+  cursor:pointer;transition:.18s;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
+.btn:active{transform:scale(.93)}
+.btn.map{background:#EAF2FE;color:#5B8FE0;border-color:#DBE8FB}
+.btn.link{background:#FDEBF5;color:#E07BB0;border-color:#F8DCEC}
+.btn.done-btn.is-done{background:#E7F8F0;color:#54B596;border-color:#D2F0E3}
+.memo{width:100%;margin-top:10px;border:2px dashed var(--line);background:var(--surface-2);
+  border-radius:16px;padding:10px 13px;font-family:var(--body);font-size:13.5px;color:var(--ink);
+  resize:none;min-height:0;height:42px;overflow:hidden;transition:.2s;display:none}
+.memo.show{display:block}
+.memo:focus{outline:none;border-color:var(--pink);border-style:solid;background:#fff}
+.memo::placeholder{color:var(--ink-faint)}
+.footer{text-align:center;color:var(--ink-faint);font-size:13px;padding:10px 0 32px;line-height:1.5;font-family:var(--display)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="bloom" id="bloom"></div>
+    <div class="eyebrow">6월의 제주, 수국이 피는 계절</div>
+    <h1 class="title">제주 <span class="accent">수국</span> 여행<br>1박 2일</h1>
+    <p class="subtitle"><b>6월 21일 ~ 22일</b> · 1박 2일 제주</p>
+
+    <div class="flights">
+      <div class="flight">
+        <div class="fl-label">가는 날 · 6.21 토</div>
+        <div class="fl-route">11:35 <span class="arrow">→</span> 12:50</div>
+        <div class="fl-date">제주 도착</div>
+      </div>
+      <div class="flight">
+        <div class="fl-label">오는 날 · 6.22 일</div>
+        <div class="fl-route">17:35 <span class="arrow">→</span> 18:50</div>
+        <div class="fl-date">제주 출발</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab on" data-day="1">
+      <span class="t-day">1일차</span><span class="t-sub">6.21 · 도착 · 서귀포</span>
+    </button>
+    <button class="tab" data-day="2">
+      <span class="t-day">2일차</span><span class="t-sub">6.22 · 안덕 · 공항</span>
+    </button>
+  </nav>
+
+  <section class="day on" data-day="1"><div class="prog" id="prog1"></div><div class="timeline"><div class="stem"></div><div class="stops" id="day1"></div></div></section>
+  <section class="day" data-day="2"><div class="prog" id="prog2"></div><div class="timeline"><div class="stem"></div><div class="stops" id="day2"></div></div></section>
+
+  <div class="footer">탭하면 일정이 체크돼요. 메모는 자동 저장돼요.<br>좋은 여행 되세요 🌷</div>
+</div>
+
+<script>
+/* ===== 일정 데이터 (여기만 고치면 됨) ===== */
+const CAT={
+  이동:{c:'#9DB3B0',e:'🚕'}, 식사:{c:'#FFB45C',e:'🍴'}, 수국:{c:'#86B2F2',e:'🌷'},
+  관광:{c:'#B292E6',e:'🎨'}, 카페:{c:'#FF9FCF',e:'☕'}, 체크인:{c:'#7FD9BD',e:'🏨'}
+};
+
+const PLAN={
+ 1:[
+  {t:'12:50',cat:'이동',place:'제주국제공항 도착',desc:'짐 찾고 택시 승강장으로 가요. 줄이 길면 카카오T 호출이 더 빠를 때도 있어요.',map:'제주국제공항'},
+  {t:'13:00',cat:'이동',place:'서귀포로 이동',desc:'평화로 경유로 가면 산길보다 덜 어지러워요.',meta:['🚕 택시 약 55분','💳 5만 원 안팎']},
+  {t:'14:00',cat:'식사',place:'솔동산 고기국수',desc:'제주 고기국수 명가예요. 뽀얗고 진한 국물에 돼지고기 듬뿍, 흑돼지 만두도 별미예요. 서귀포 시내라 휴애리 가기 전 들르기 딱 좋아요.',tip:'점심 장사(16:30 라스트오더)에 화요일 휴무인데, 가는 날이 토요일이라 영업해요. 정방폭포·올레시장과도 가까워요.',meta:['🕘 09–17시 · 화 휴무','★ 4 후반대'],map:'솔동산고기국수 서귀포',link:'https://m.blog.naver.com/salee10/224251003865'},
+  {t:'15:30',cat:'수국',place:'휴애리 자연생활공원',desc:'6월 수국이 절정이에요. 야외 정원과 유리온실에 청수국·유럽수국이 가득하고 동물 먹이주기 체험도 있어요.',tip:'온실은 그늘에 실내라 더위를 피하기 좋고 길이 평탄해 걷기 편해요. 양산·모자 꼭 챙기세요.',meta:['🕘 09–18시 · 무휴','🎟 성인 13,000원','🚕 시내서 약 20분'],map:'휴애리자연생활공원'},
+  {t:'17:30',cat:'체크인',place:'호텔 골든데이지 서귀포 오션',desc:'체크인하고 잠깐 쉬면서 오션뷰 즐겨요. 매일올레시장 바로 앞이라 저녁·디저트는 다 걸어서 갈 수 있어요.',meta:['🚕 휴애리서 약 20분'],map:'호텔 골든데이지 서귀포 오션'},
+  {t:'19:00',cat:'식사',place:'먹고정 흑돼지',desc:'밤의 올레시장 구경 겸 저녁이에요. 흑돼지 근고기는 먹고정(★4.5), 그 외 마농치킨·흑돼지 크로켓·딱새우 같은 시장 먹거리도 야식으로 골라 먹기 좋아요.',tip:'호텔이 시장 바로 앞이라 걸어서 갈 수 있어요. 흑돼지집은 주말 저녁 웨이팅 있을 수 있어 미리 전화해보면 좋아요.',meta:['🚶 호텔 앞 도보','🌙 야시장'],map:'먹고정 서귀포올레시장',link:'https://m.blog.naver.com/mukkkk____/224291295884'},
+  {t:'20:30',cat:'카페',place:'올레시장 수제 디저트',desc:'저녁 먹고 시장 안에서 달달구리 즐겨요. 홍콩 에그와플(바삭+생크림)이랑 대만 땅콩 수제 아이스크림이 인기예요! 밤 9시 반까지 해서 저녁 먹고 가기 딱 좋아요.',tip:'앉아서 케이크 디저트가 좋으면 ‘벙커하우스’·‘봉주르마담’ 추천인데, 거긴 낮~초저녁 영업이라 밤엔 시장 디저트가 편해요.',meta:['🕤 ~21:30','🚶 호텔 앞 도보'],map:'서귀포올레시장 에그와플'},
+ ],
+ 2:[
+  {t:'08:00',cat:'식사',place:'호텔 조식',desc:'예약 없이 편하게 즐겨요. 호텔 조식으로 든든히 먹고 오션뷰 보며 여유롭게 출발 준비해요.',tip:'커피·빵이 당기면 안덕 가는 길목 ‘테라로사 서귀포점’에서 모닝커피 들렀다 가도 좋아요. (영업시간 확인)',map:'테라로사 서귀포점'},
+  {t:'09:00',cat:'체크인',place:'체크아웃 · 출발',desc:'짐 싣고 출발해요! 먼저 답다니수국밭에 들렀다가 안덕으로 가요. (체크아웃 11시)',meta:['🚕 답다니까지 약 15분']},
+  {t:'09:20',cat:'수국',place:'답다니수국밭',desc:'월평마을의 노지 수국밭이에요. 바다를 닮은 푸른 수국이 가득하고 입장하면 수국 한 송이를 줘요. 포토존이 많아 사진 찍기 좋아요.',tip:'6월 한정 운영(08–20시·무휴)이라 시즌이 딱 맞아요. 노지라 한낮엔 더우니 아침에 들르는 게 시원해요. 입장료는 현금·계좌이체만 받아요 (약 5,000원, 수국 한 송이 포함).',meta:['🕗 08–20시 · 6월 한정','💵 현금만 · 약 5,000원','🚕 호텔서 약 15분'],map:'답다니수국밭'},
+  {t:'10:30',cat:'관광',place:'본태박물관 ✨',desc:'오늘의 하이라이트예요! 안도 다다오의 노출콘크리트 건축, 쿠사마 야요이 무한거울방, 전통 공예 컬렉션까지 볼 수 있어요.',tip:'무한거울방은 대기가 생길 수 있어 오픈 직후가 한산해요. 사진 명소도 많아요.',meta:['🕙 10–18시 (방문 전 확인)','🚕 답다니서 약 20분'],map:'본태박물관'},
+  {t:'12:00',cat:'식사',place:'산방산초가집 (예약완료)',desc:'보말칼국수·해물뚝배기·돌솥밥이 든든한 안덕 한식집이에요. 본태서 차로 약 15분, 산방산 보면서 가요. 12시 예약완료, 1시간 반쯤 느긋하게 즐기세요!',tip:'본태 보고 나오면 딱 12시쯤이라 동선이 잘 맞아요. 가볍게 가려면 이 끼를 건너뛰고 마노르블랑 브런치로 합쳐도 돼요.',meta:['✅ 12:00 예약완료','⏳ ~1시간 반','🚕 본태서 약 15분'],map:'산방산초가집',link:'https://m.blog.naver.com/dirty12838/224236257925'},
+  {t:'13:45',cat:'카페',place:'마노르블랑',desc:'수국 정원 + 베이커리 카페예요. 정원에서 수국 한 번 더 보고 커피·디저트로 마무리해요. (점심 느긋하게 하고 와도 시간 넉넉해요)',tip:'바로 옆 카멜리아힐도 큰 수국 정원이라, 시간 여유 있으면 들러도 좋아요.',meta:['🌷 수국 정원','☕ 디저트'],map:'마노르블랑 제주',link:'https://m.blog.naver.com/raonese/224306376206'},
+  {t:'14:45',cat:'이동',place:'공항으로 출발',desc:'안덕에서 제주공항까지 약 50분이에요. 비행기가 17:35라 시간 넉넉하니 면세·기념품도 여유롭게 둘러봐요.',meta:['🚕 약 50분 · 4만 원대']},
+  {t:'15:35',cat:'이동',place:'제주공항 도착',desc:'감귤·오메기떡 기념품 사고 탑승 수속해요. 출발까지 2시간 여유 있어요.',map:'제주국제공항'},
+  {t:'17:35',cat:'이동',place:'제주 출발 ✈️',desc:'18:50 도착 예정이에요. 집까지 안전하게 가세요! 수고하셨어요 🌿'}
+ ]
+};
+
+/* ===== 저장 ===== */
+const KEY='jeju0621_v1';
+const store=JSON.parse(localStorage.getItem(KEY)||'{}');
+store.done=store.done||{}; store.memo=store.memo||{}; store.pack=store.pack||{};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(store));
+
+/* ===== 수국 SVG ===== */
+function floret(color,cls){
+  return `<svg viewBox="0 0 24 24" class="${cls||''}">
+    <ellipse class="petal" cx="12" cy="6.2" rx="4.3" ry="4.9"/>
+    <ellipse class="petal" cx="12" cy="17.8" rx="4.3" ry="4.9"/>
+    <ellipse class="petal" cx="6.2" cy="12" rx="4.9" ry="4.3"/>
+    <ellipse class="petal" cx="17.8" cy="12" rx="4.9" ry="4.3"/>
+    <circle class="core" cx="12" cy="12" r="3.5"/>
+    <g class="face">
+      <circle cx="10.6" cy="11.5" r="0.8" fill="#6E5A93"/>
+      <circle cx="13.4" cy="11.5" r="0.8" fill="#6E5A93"/>
+      <path d="M10.7 12.9 Q12 14.3 13.3 12.9" fill="none" stroke="#6E5A93" stroke-width="0.85" stroke-linecap="round"/>
+    </g></svg>`;
+}
+
+/* ===== hero bloom ===== */
+function heroFloret(c,size){
+  return `<svg viewBox="0 0 24 24" style="width:${size}px;height:${size}px">
+    <ellipse cx="12" cy="6.2" rx="4.3" ry="4.9" fill="${c}"/>
+    <ellipse cx="12" cy="17.8" rx="4.3" ry="4.9" fill="${c}"/>
+    <ellipse cx="6.2" cy="12" rx="4.9" ry="4.3" fill="${c}"/>
+    <ellipse cx="17.8" cy="12" rx="4.9" ry="4.3" fill="${c}"/>
+    <circle cx="12" cy="12" r="3.7" fill="#fff"/>
+    <circle cx="9.1" cy="13" r="1.05" fill="#FF9FCF" opacity="0.55"/>
+    <circle cx="14.9" cy="13" r="1.05" fill="#FF9FCF" opacity="0.55"/>
+    <circle cx="10.6" cy="11.5" r="0.85" fill="#6E5A93"/>
+    <circle cx="13.4" cy="11.5" r="0.85" fill="#6E5A93"/>
+    <path d="M10.7 13 Q12 14.5 13.3 13" fill="none" stroke="#6E5A93" stroke-width="0.9" stroke-linecap="round"/>
+  </svg>`;
+}
+const heroColors=['#FF9FCF','#86B2F2','#B292E6','#7FD9BD','#FFC861'];
+const heroSizes=[36,48,58,46,34];
+document.getElementById('bloom').innerHTML=heroColors.map((c,i)=>heroFloret(c,heroSizes[i])).join('');
+
+/* ===== floating sparkles ===== */
+const sparks=[['✨','7%','20%','0s'],['🌸','89%','27%','.6s'],['✨','85%','60%','1.2s'],['🤍','6%','64%','1.8s'],['🌷','94%','82%','.9s'],['✨','4%','40%','1.5s']];
+sparks.forEach(([em,l,t,d])=>{const s=document.createElement('div');s.className='spark';s.textContent=em;s.style.left=l;s.style.top=t;s.style.animationDelay=d;document.body.appendChild(s);});
+
+/* ===== render stops ===== */
+function render(day){
+  const wrap=document.getElementById('day'+day);
+  wrap.innerHTML=PLAN[day].map((s,i)=>{
+    const id=day+'-'+i;
+    const color=CAT[s.cat].c;
+    const done=store.done[id]?'done':'';
+    const meta=(s.meta||[]).map(m=>`<span class="chip">${m}</span>`).join('');
+    const tip=s.tip?`<div class="tip"><span class="ti">🌿</span><span>${s.tip}</span></div>`:'';
+    const mapBtn=s.map?`<a class="btn map" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent(s.map)}">📍 지도</a>`:'';
+    const linkBtn=s.link?`<a class="btn link" target="_blank" rel="noopener" href="${s.link}">📖 후기</a>`:'';
+    const memoVal=store.memo[id]||'';
+    return `<div class="stop ${done}" data-id="${id}" style="--c:${color}">
+      <div class="node" data-act="done">${floret(color)}</div>
+      <div class="card">
+        <div class="head">
+          <span class="time">${s.t}</span>
+          <span class="badge" style="background:${color}">${CAT[s.cat].e} ${s.cat}</span>
+        </div>
+        <div class="place">${s.place}</div>
+        <p class="desc">${s.desc}</p>
+        ${tip}
+        ${meta?`<div class="meta">${meta}</div>`:''}
+        <div class="actions">
+          ${mapBtn}
+          ${linkBtn}
+          <button class="btn done-btn ${done?'is-done':''}" data-act="done">${done?'✓ 완료':'완료 표시'}</button>
+          <button class="btn" data-act="memo">✎ 메모</button>
+        </div>
+        <textarea class="memo ${memoVal?'show':''}" data-id="${id}" placeholder="이 일정 메모...">${memoVal}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+}
+render(1);render(2);
+
+/* ===== 꽃 진행도 ===== */
+function updateProgress(day){
+  const total=PLAN[day].length;
+  let n=0;for(let i=0;i<total;i++)if(store.done[day+'-'+i])n++;
+  const el=document.getElementById('prog'+day);
+  if(el)el.innerHTML=`<span>🌸 오늘 일정 <b>${n}</b> / ${total} 피었어요</span>`;
+}
+updateProgress(1);updateProgress(2);
+
+/* ===== events ===== */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  const d=t.dataset.day;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.day').forEach(x=>x.classList.toggle('on',x.dataset.day===d));
+  window.scrollTo({top:document.querySelector('.tabs').offsetTop-6,behavior:'smooth'});
+});
+
+document.querySelectorAll('.stops').forEach(c=>{
+  c.addEventListener('click',e=>{
+    const act=e.target.closest('[data-act]')?.dataset.act;
+    const stop=e.target.closest('.stop'); if(!stop)return;
+    const id=stop.dataset.id;
+    if(act==='done'){
+      store.done[id]=!store.done[id]; save();
+      stop.classList.toggle('done',!!store.done[id]);
+      const b=stop.querySelector('.done-btn');
+      b.classList.toggle('is-done',!!store.done[id]);
+      b.textContent=store.done[id]?'✓ 완료':'완료 표시';
+      updateProgress(id.split('-')[0]);
+    }
+    if(act==='memo'){
+      stop.querySelector('.memo').classList.toggle('show');
+      stop.querySelector('.memo').focus();
+    }
+  });
+});
+document.querySelectorAll('.memo').forEach(m=>{
+  const fit=()=>{m.style.height='auto';m.style.height=m.scrollHeight+'px'};
+  if(m.value)fit();
+  m.addEventListener('input',()=>{store.memo[m.dataset.id]=m.value;save();fit()});
+});
+</script>
+</body>
+</html>
